@@ -259,15 +259,18 @@
 
                 <div class="slideshow" id="bibsort-slideshow">
                     <div class="media-stage">
-                        <div class="slide is-active" data-caption="01 / 03 &mdash; Interface &amp; network overview (Dec 8, 2026)">
-                            <img src="vibe.png" alt="BibSort network graph overview">
+                        <div class="slide is-active" data-caption="01 / 04 &mdash; Interactive citation network &amp; ontology tree">
+                            <img src="bibsort-network-dark.png" alt="BibSort interactive citation network and ontology tree in dark mode">
                         </div>
-                        <div class="slide" data-caption="02 / 03 &mdash; Demo walkthrough (Dec 8, 2026)">
+                        <div class="slide" data-caption="02 / 04 &mdash; Automated claim extraction &amp; built-in PDF reader">
+                            <img src="bibsort-claims-pdf.png" alt="BibSort modular workspace with extracted empirical claims and synchronized PDF viewer">
+                        </div>
+                        <div class="slide" data-caption="03 / 04 &mdash; Demo walkthrough (Dec 8, 2026)">
                             <video controls preload="metadata" playsinline>
                                 <source src="Screen%20Recording%202026-12-08%20100059.mp4" type="video/mp4">
                             </video>
                         </div>
-                        <div class="slide" data-caption="03 / 03 &mdash; Early prototype demo (Oct 1, 2026)">
+                        <div class="slide" data-caption="04 / 04 &mdash; Early prototype demo (Oct 1, 2026)">
                             <video controls preload="metadata" playsinline>
                                 <source src="Screen%20Recording%202026-10-01%20145823.mp4" type="video/mp4">
                             </video>
@@ -275,13 +278,14 @@
                     </div>
 
                     <div class="slide-bar">
-                        <span id="slide-caption">01 / 03 &mdash; Interface &amp; network overview (Dec 8, 2026)</span>
+                        <span id="slide-caption">01 / 04 &mdash; Interactive citation network &amp; ontology tree</span>
                         <div class="slide-nav">
                             <button type="button" class="slide-btn" id="slide-prev">&larr; Prev</button>
                             <div class="slide-dots">
                                 <button type="button" class="slide-dot is-active" data-index="0" aria-label="Slide 1"></button>
                                 <button type="button" class="slide-dot" data-index="1" aria-label="Slide 2"></button>
                                 <button type="button" class="slide-dot" data-index="2" aria-label="Slide 3"></button>
+                                <button type="button" class="slide-dot" data-index="3" aria-label="Slide 4"></button>
                             </div>
                             <button type="button" class="slide-btn" id="slide-next">Next &rarr;</button>
                         </div>
@@ -329,33 +333,5 @@
         document.body.appendChild(s);
       }
     </script>
-    <script>
-      (function () {
-        const root = document.getElementById("bibsort-slideshow");
-        if (!root) return;
-        const slides = Array.from(root.querySelectorAll(".slide"));
-        const dots = Array.from(root.querySelectorAll(".slide-dot"));
-        const caption = document.getElementById("slide-caption");
-        let current = 0;
-
-        function goTo(idx) {
-          slides[current].querySelectorAll("video").forEach((v) => v.pause());
-          slides[current].classList.remove("is-active");
-          dots[current].classList.remove("is-active");
-
-          current = (idx + slides.length) % slides.length;
-          slides[current].classList.add("is-active");
-          dots[current].classList.add("is-active");
-          if (caption) caption.innerHTML = slides[current].dataset.caption || "";
-        }
-
-        document.getElementById("slide-prev")?.addEventListener("click", () => goTo(current - 1));
-        document.getElementById("slide-next")?.addEventListener("click", () => goTo(current + 1));
-        dots.forEach((d) => d.addEventListener("click", () => goTo(Number(d.dataset.index))));
-      })();
-    </script>
 </body>
 </html>
-
-
-
